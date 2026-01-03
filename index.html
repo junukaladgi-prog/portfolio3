@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zuneriya | Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #151515;
+      --accent: #f7b500;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+
+    header {
+      position: fixed; top:0; width:100%; z-index:100;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      padding: 18px 8%; display:flex; justify-content: space-between; align-items:center;
+    }
+    header h1 { font-size:22px; font-weight:700; }
+    nav a { margin-left:24px; color:var(--text); text-decoration:none; font-weight:500; position:relative; }
+    nav a::after {
+      content:''; position:absolute; width:0; height:2px;
+      left:0; bottom:-6px; background: var(--accent); transition:0.3s;
+    }
+    nav a:hover::after { width:100%; }
+
+    section {
+      padding: 110px 8% 90px;
+      opacity:0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    section.visible { opacity:1; transform: translateY(0); }
+
+    .section-title { text-align:center; font-size:36px; margin-bottom:50px; }
+
+    .hero {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.7), #0b0b0b),
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+    .hero-content { max-width:650px; }
+    .hero h2 { font-size:48px; margin-bottom:12px; }
+    .hero span { color:var(--accent); }
+    .hero p { color:var(--muted); margin-bottom:28px; }
+
+    .btn {
+      padding:12px 28px;
+      background:var(--accent);
+      color:#000;
+      border-radius:30px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+      margin-right:15px;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow:0 12px 30px rgba(247,181,0,0.4);
+    }
+
+    .socials a {
+      color: var(--text);
+      margin-right:18px;
+      font-size:22px;
+      transition:0.3s;
+    }
+    .socials a:hover { color: var(--accent); transform: scale(1.2); }
+
+    .card {
+      background: var(--card);
+      padding:30px;
+      border-radius:16px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.4);
+      transition:0.4s;
+      opacity:0;
+      transform: translateY(40px);
+    }
+    .card.visible { opacity:1; transform: translateY(0); }
+    .card:hover { transform: translateY(-8px); }
+
+    .slide-left { transform: translateX(-60px); }
+    .slide-right { transform: translateX(60px); }
+    .scale-in { transform: scale(0.85); }
+
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+    .skills .bar { margin-bottom:18px; }
+    .progress { height:8px; background:#333; border-radius:10px; overflow:hidden; margin-top:6px; }
+    .progress div { height:100%; background:var(--accent); }
+
+    .projects { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:30px; }
+
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; text-align:center; }
+    .stat h3 { color:var(--accent); font-size:34px; }
+
+    footer { padding:30px 8%; text-align:center; background:#000; color:var(--muted); }
+
+    @media(max-width:900px) {
+      .about-grid { grid-template-columns:1fr; }
+      .hero h2 { font-size:38px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Zuneriya</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero visible" id="home">
+  <div class="hero-content">
+    <h2>Hi, I'm <span>Zuneriya</span></h2>
+    <p>Aspiring AIML Engineer • Web Developer • Hackathon Enthusiast</p>
+
+    <a href="#projects" class="btn">View My Work</a>
+
+    <!-- OneDrive Resume Link -->
+    <a href="https://1drv.ms/w/c/19d61728d5a7ee38/IQDDmOZO8hrQQbxcDNzkK0WJARcOa9QwxGeveygOnTBU5oM?e=AAgMnD" 
+       class="btn" target="_blank">
+      <i class="fa fa-file"></i> View Resume
+    </a>
+
+    <div class="socials" style="margin-top:25px">
+      <a href="https://www.linkedin.com/in/zuneriya-kaladgi-211496381" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/junukaladgi-prog" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.instagram.com/junriya_kaladgi" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="card slide-left">
+      <p>
+        During my hackathon experience, I was responsible for designing the UI/UX ...
+      </p>
+    </div>
+    <div class="card skills slide-right">
+      <div class="bar"><span>Python</span><div class="progress"><div style="width:85%"></div></div></div>
+      <div class="bar"><span>HTML / CSS / JavaScript</span><div class="progress"><div style="width:90%"></div></div></div>
+      <div class="bar"><span>Machine Learning</span><div class="progress"><div style="width:70%"></div></div></div>
+      <div class="bar"><span>UI / UX Design</span><div class="progress"><div style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects">
+    <div class="card scale-in"><h3>SafePulse</h3><p>Personal safety app ...</p></div>
+    <div class="card scale-in"><h3>EcoSteps</h3><p>Eco-friendly habit tracker ...</p></div>
+    <div class="card scale-in"><h3>WakeMate</h3><p>AI-based drowsiness detection ...</p></div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2 class="section-title">Achievements</h2>
+  <div class="stats">
+    <div class="card"><h3>SafePulse</h3><p>Developed a personal safety app ...</p></div>
+    <div class="card"><h3>EcoSteps</h3><p>Created eco-friendly habit tracker ...</p></div>
+    <div class="card"><h3>WakeMate</h3><p>Designed AI-powered detection ...</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="card" style="max-width:600px;margin:auto;text-align:center">
+    <p>
+      📧 juneriyakaladgi@gmail.com <br><br>
+      Connect with me on LinkedIn
+      <br><br>
+      <a href="https://www.linkedin.com/in/zuneriya-kaladgi-211496381" target="_blank" class="btn">
+        <i class="fab fa-linkedin"></i> LinkedIn Profile
+      </a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Zuneriya • Built with ❤️</p>
+</footer>
+
+<script>
+  const elements = document.querySelectorAll('section, .card');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  elements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
